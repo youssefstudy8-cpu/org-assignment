@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic Chemistry Interactive Practice — Alkyl Halides, Alkenes & Alcohols</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0d9488;
+    --accent-hover: #0f766e;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --answer-bg: #f0fdf4;
+    --answer-border: #86efac;
+    --badge-bg: #dbeafe;
+    --badge-text: #1e40af;
+    --chem-stroke: #111827;
+    --chem-red: #dc2626;
+    --chem-blue: #2563eb;
+    --chem-green: #059669;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0f766e 100%);
+    color: white;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    margin-bottom: 28px;
+  }
+
+  header h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    font-size: 1.05rem;
+    opacity: 0.92;
+    max-width: 680px;
+    margin: 0 auto 20px;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .toolbar button {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+  }
+
+  .toolbar button:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  .section-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .section-header {
+    background: var(--primary-light);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .q-num {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 4px 12px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+    gap: 18px;
+    padding: 22px;
+  }
+
+  @media (max-width: 520px) {
+    .sub-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sub-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .sub-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .sub-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .sub-label span.badge {
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+  }
+
+  .question-box {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 95px;
+    overflow-x: auto;
+  }
+
+  .chem-formula {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 1.15rem;
+    color: #111827;
+    font-weight: 500;
+  }
+
+  .toggle-btn {
+    align-self: flex-start;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s ease, transform 0.1s ease;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  .toggle-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  .toggle-btn:active {
+    transform: scale(0.98);
+  }
+
+  .toggle-btn.active {
+    background: #475569;
+  }
+
+  .answer-box {
+    display: none;
+    margin-top: 14px;
+    background: var(--answer-bg);
+    border: 1px solid var(--answer-border);
+    border-left: 4px solid #16a34a;
+    border-radius: 10px;
+    padding: 16px;
+    animation: fadeIn 0.25s ease-out;
+  }
+
+  .answer-box.show {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .answer-svg-wrap {
+    background: white;
+    border: 1px solid #dcfce7;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+  }
+
+  .answer-note {
+    font-size: 0.92rem;
+    color: #14532d;
+    line-height: 1.55;
+  }
+
+  .answer-note strong {
+    color: #065f46;
+  }
+
+  .ar-hint {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #bbf7d0;
+    color: #166534;
+    font-size: 0.9rem;
+  }
+
+  svg text {
+    font-family: 'Arial', 'Helvetica Neue', sans-serif;
+    user-select: none;
+  }
+
+  .rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .rank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Problems on Alkyl Halides, Alkenes &amp; Alcohols</h1>
+  <p>مراجعة تفاعلية شاملة بالحلول النموذجية المرسومة والشرح الكيميائي الدقيق (S<sub>N</sub>1, S<sub>N</sub>2, E1, E2 &amp; Alkene Additions)</p>
+  <div class="toolbar">
+    <button onclick="toggleAll(true)">إظهار جميع الإجابات (Show All)</button>
+    <button onclick="toggleAll(false)">إخفاء جميع الإجابات (Hide All)</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ==================== QUESTION 1 ==================== -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="q-num">[1]</span>
+      <div class="section-title">Give the structure corresponding to each name.</div>
+    </div>
+    <div class="sub-grid">
+
+      <!-- 1a -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">a</span> 4-ethyl-3-heptanol</div>
+          <div class="question-box">
+            <span class="chem-formula"><strong>4-ethyl-3-heptanol</strong></span>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <!-- 7-carbon heptane chain: C1(30,65)-C2(65,45)-C3(100,65)-C4(135,45)-C5(170,65)-C6(205,45)-C7(240,65) -->
+            <!-- C3 has OH down; C4 has ethyl up -->
+            <svg width="280" height="120" viewBox="0 0 280 120">
+              <polyline points="30,65 65,45 100,65 135,45 170,65 205,45 240,65" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+              <!-- OH at C3 (100,65) going down -->
+              <line x1="100" y1="65" x2="100" y2="95" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="93" y="112" fill="#dc2626" font-size="14" font-weight="bold">OH</text>
+              <!-- Ethyl at C4 (135,45) going up -->
+              <polyline points="135,45 135,20 160,8" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+              <!-- Numbering hints -->
+              <text x="26" y="80" fill="#6b7280" font-size="10">1</text>
+              <text x="61" y="38" fill="#6b7280" font-size="10">2</text>
+              <text x="105" y="76" fill="#6b7280" font-size="10">3</text>
+              <text x="125" y="39" fill="#6b7280" font-size="10">4</text>
+              <text x="167" y="80" fill="#6b7280" font-size="10">5</text>
+              <text x="202" y="38" fill="#6b7280" font-size="10">6</text>
+              <text x="238" y="80" fill="#6b7280" font-size="10">7</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Condensed Formula:</strong> CH<sub>3</sub>CH<sub>2</sub>CH(OH)CH(CH<sub>2</sub>CH<sub>3</sub>)CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>
+            <div class="ar-hint">سلسلة هيبتان (7 ذرات كربون)، مجموعة الهيدروكسيل (–OH) عند ذرة رقم 3، ومجموعة إيثيل (–CH<sub>2</sub>CH<sub>3</sub>) عند ذرة رقم 4.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1b -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">b</span> 2,3,3-trimethyl-2-butanol</div>
+          <div class="question-box">
+            <span class="chem-formula"><strong>2,3,3-trimethyl-2-butanol</strong></span>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <!-- Butane backbone: C1(40,65) - C2(90,65) - C3(145,65) - C4(195,65) -->
+            <!-- C2 has OH (up-left) and CH3 (down) -->
+            <!-- C3 has two CH3 (up and down) -->
+            <svg width="245" height="130" viewBox="0 0 245 130">
+              <line x1="45" y1="65" x2="195" y2="65" stroke="#111827" stroke-width="2.2"/>
+              <text x="15" y="70" fill="#111827" font-size="13" font-weight="bold">H<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">C</tspan></text>
+              <text x="198" y="70" fill="#111827" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan></text>
+              <!-- C2 substituents (x=90) -->
+              <line x1="90" y1="65" x2="90" y2="32" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="82" y="25" fill="#dc2626" font-size="14" font-weight="bold">OH</text>
+              <line x1="90" y1="65" x2="90" y2="98" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="78" y="114" fill="#2563eb" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan></text>
+              <!-- C3 substituents (x=145) -->
+              <line x1="145" y1="65" x2="145" y2="32" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="133" y="25" fill="#2563eb" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan></text>
+              <line x1="145" y1="65" x2="145" y2="98" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="133" y="114" fill="#2563eb" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan></text>
+              <!-- C numbers -->
+              <text x="94" y="58" fill="#6b7280" font-size="10">2</text>
+              <text x="149" y="58" fill="#6b7280" font-size="10">3</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Condensed Formula:</strong> (CH<sub>3</sub>)<sub>2</sub>C(OH)C(CH<sub>3</sub>)<sub>3</sub>
+            <div class="ar-hint">سلسلة بيوتان (4 ذرات كربون) بها مجموعة (–OH) وميثيل عند C2، ومجموعتا ميثيل عند C3.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1c (labeled 'a.' in PDF second line of Q1) -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">c</span> (E)-4-ethyl-3-heptene</div>
+          <div class="question-box">
+            <span class="chem-formula"><strong>(<em>E</em>)-4-ethyl-3-heptene</strong></span>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <!-- C3=C4 double bond horizontal: C3(105,65) = C4(150,65) -->
+            <!-- On C3: higher priority ethyl (C2-C1) goes DOWN-LEFT; H goes UP-LEFT -->
+            <!-- On C4: higher priority propyl (C5-C6-C7) goes UP-RIGHT; ethyl goes DOWN-RIGHT -->
+            <svg width="280" height="125" viewBox="0 0 280 125">
+              <!-- Double bond C3=C4 -->
+              <line x1="105" y1="62" x2="150" y2="62" stroke="#111827" stroke-width="2.2"/>
+              <line x1="105" y1="68" x2="150" y2="68" stroke="#111827" stroke-width="2.2"/>
+              <!-- C3 substituents: H up-left, Ethyl down-left (trans to propyl) -->
+              <line x1="105" y1="65" x2="80" y2="38" stroke="#6b7280" stroke-width="2"/>
+              <text x="67" y="35" fill="#6b7280" font-size="13" font-weight="bold">H</text>
+              <polyline points="105,65 75,90 42,75" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="48" y="106" fill="#2563eb" font-size="11" font-weight="bold">Ethyl (Priority 1)</text>
+              <!-- C4 substituents: Propyl up-right (Priority 1), Ethyl down-right -->
+              <polyline points="150,65 180,40 212,55 244,40" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="172" y="26" fill="#dc2626" font-size="11" font-weight="bold">Propyl (Priority 1)</text>
+              <polyline points="150,65 180,90 212,75" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="175" y="106" fill="#111827" font-size="11">Ethyl (Priority 2)</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>CIP Priority Check:</strong> At C3: –CH<sub>2</sub>CH<sub>3</sub> &gt; –H. At C4: –CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> (propyl) &gt; –CH<sub>2</sub>CH<sub>3</sub> (ethyl). In the <strong>(E)</strong> isomer, the two higher-priority groups are on <em>opposite</em> sides of the double bond.
+            <div class="ar-hint">في شكل (E) تكون المجموعتان الأعلى أولوية (الإيثيل على C3 والبروبيل على C4) في جهتين متعاكستين من الرابطة المزدوجة.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1e -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">e</span> (Z)-3-isopropyl-2-heptene</div>
+          <div class="question-box">
+            <span class="chem-formula"><strong>(<em>Z</em>)-3-isopropyl-2-heptene</strong></span>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <!-- C2=C3 double bond horizontal: C2(105,65) = C3(150,65) -->
+            <!-- On C2: CH3 (Priority 1) goes UP-LEFT; H goes DOWN-LEFT -->
+            <!-- On C3: Isopropyl -CH(CH3)2 (Priority 1) goes UP-RIGHT; Butyl -CH2CH2CH2CH3 (Priority 2) goes DOWN-RIGHT -->
+            <svg width="290" height="130" viewBox="0 0 290 130">
+              <line x1="105" y1="62" x2="150" y2="62" stroke="#111827" stroke-width="2.2"/>
+              <line x1="105" y1="68" x2="150" y2="68" stroke="#111827" stroke-width="2.2"/>
+              <!-- C2: CH3 up-left, H down-left -->
+              <line x1="105" y1="65" x2="75" y2="40" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="42" y="37" fill="#dc2626" font-size="13" font-weight="bold">H<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">C</tspan></text>
+              <text x="35" y="21" fill="#dc2626" font-size="11" font-weight="bold">(Priority 1)</text>
+              <line x1="105" y1="65" x2="80" y2="92" stroke="#6b7280" stroke-width="2"/>
+              <text x="68" y="104" fill="#6b7280" font-size="13" font-weight="bold">H</text>
+              <!-- C3: Isopropyl up-right (Priority 1) -->
+              <line x1="150" y1="65" x2="180" y2="40" stroke="#2563eb" stroke-width="2.2"/>
+              <line x1="180" y1="40" x2="172" y2="16" stroke="#2563eb" stroke-width="2.2"/>
+              <line x1="180" y1="40" x2="206" y2="34" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="195" y="22" fill="#2563eb" font-size="11" font-weight="bold">Isopropyl (Priority 1)</text>
+              <!-- C3: Butyl down-right (Priority 2) -->
+              <polyline points="150,65 180,90 210,75 240,90 270,75" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+              <text x="180" y="112" fill="#111827" font-size="11">Butyl (Priority 2)</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>CIP Priority Check:</strong> At C2: –CH<sub>3</sub> &gt; –H. At C3: Isopropyl <code>–CH(CH<sub>3</sub>)<sub>2</sub></code> (bonded to C, C, H) outranks n-butyl <code>–CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></code> (bonded to C, H, H). In <strong>(Z)</strong>, both Priority 1 groups are on the <em>same</em> side (top).
+            <div class="ar-hint">مجموعة الأيزوبروبيل على C3 أعلى أولوية من البيوتيل، لذا في شكل (Z) تكون مع مجموعة الميثيل (C1) في نفس الجهة.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION 2 ==================== -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="q-num">[2]</span>
+      <div class="section-title">Draw the products of each nucleophilic substitution reaction.</div>
+    </div>
+    <div class="sub-grid">
+
+      <!-- 2a -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">a</span> 3-chloropentane + Acetate ion</div>
+          <div class="question-box">
+            <svg width="260" height="85" viewBox="0 0 260 85">
+              <!-- 3-chloropentane -->
+              <polyline points="15,45 40,30 65,45 90,30 115,45" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="65" y1="45" x2="65" y2="68" stroke="#111827" stroke-width="2"/>
+              <text x="59" y="81" font-size="13" font-weight="bold">Cl</text>
+              <text x="130" y="48" font-size="15" font-weight="bold">+</text>
+              <!-- Acetate ion -->
+              <text x="152" y="55" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan></text>
+              <line x1="180" y1="50" x2="200" y2="38" stroke="#111827" stroke-width="2"/>
+              <line x1="198" y1="38" x2="198" y2="18" stroke="#111827" stroke-width="2"/>
+              <line x1="203" y1="38" x2="203" y2="18" stroke="#111827" stroke-width="2"/>
+              <text x="195" y="14" font-size="13" font-weight="bold">O</text>
+              <line x1="200" y1="38" x2="220" y2="50" stroke="#111827" stroke-width="2"/>
+              <text x="223" y="55" font-size="13" font-weight="bold">O<tspan dy="-5" font-size="11">–</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="250" height="105" viewBox="0 0 250 105">
+              <!-- Pentane backbone -->
+              <polyline points="20,35 45,20 70,35 95,20 120,35" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <!-- O-C(=O)CH3 attached at C3 -->
+              <line x1="70" y1="35" x2="70" y2="58" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="64" y="72" fill="#dc2626" font-size="13" font-weight="bold">O</text>
+              <line x1="76" y1="68" x2="98" y2="80" stroke="#2563eb" stroke-width="2.2"/>
+              <line x1="98" y1="80" x2="120" y2="68" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="123" y="72" fill="#2563eb" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan></text>
+              <line x1="96" y1="80" x2="96" y2="96" stroke="#2563eb" stroke-width="1.8"/>
+              <line x1="100" y1="80" x2="100" y2="96" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="93" y="104" fill="#2563eb" font-size="12" font-weight="bold">O</text>
+              <!-- + Cl- -->
+              <text x="165" y="45" fill="#111827" font-size="14" font-weight="bold">+ &nbsp; Cl<tspan dy="-5" font-size="11">–</tspan></text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Product:</strong> 1-ethylpropyl acetate (pentan-3-yl acetate) + Cl<sup>–</sup>
+            <div class="ar-hint">استبدال نيوكليوفيلي (S<sub>N</sub>2) حيث تحل مجموعة الأسيتات (CH<sub>3</sub>COO<sup>–</sup>) محل ذرة الكلور لتكوين إستر.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2b -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">b</span> 1-iodopentane + NaCN</div>
+          <div class="question-box">
+            <svg width="230" height="65" viewBox="0 0 230 65">
+              <polyline points="15,40 40,25 65,40 90,25 115,40" fill="none" stroke="#111827" stroke-width="2"/>
+              <text x="119" y="44" font-size="14" font-weight="bold">I</text>
+              <text x="140" y="42" font-size="15" font-weight="bold">+</text>
+              <text x="162" y="42" font-size="14" font-weight="bold">NaCN</text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="240" height="65" viewBox="0 0 240 65">
+              <polyline points="15,40 40,25 65,40 90,25 115,40" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <text x="118" y="44" fill="#2563eb" font-size="14" font-weight="bold">CN</text>
+              <text x="155" y="42" fill="#111827" font-size="14" font-weight="bold">+ &nbsp; NaI</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Product:</strong> Hexanenitrile (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CN) + NaI
+            <div class="ar-hint">هاليد ألكيل أولي يتفاعل بسرعة بآلية S<sub>N</sub>2 مع أيون السيانيد (<sup>–</sup>CN) لإضافة ذرة كربون وتكوين نيتريل.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2d -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">d</span> 1-chloro-1-methylcyclopentane + CH<sub>3</sub>CH<sub>2</sub>OH</div>
+          <div class="question-box">
+            <svg width="250" height="80" viewBox="0 0 250 80">
+              <!-- cyclopentane -->
+              <polygon points="35,20 65,20 75,48 50,65 25,48" fill="none" stroke="#111827" stroke-width="2"/>
+              <!-- methyl & Cl at C2 (65,20) -->
+              <line x1="65" y1="20" x2="85" y2="8" stroke="#111827" stroke-width="2"/>
+              <line x1="65" y1="20" x2="88" y2="32" stroke="#111827" stroke-width="2"/>
+              <text x="91" y="37" font-size="13" font-weight="bold">Cl</text>
+              <text x="118" y="42" font-size="15" font-weight="bold">+</text>
+              <text x="140" y="42" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">OH</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="255" height="85" viewBox="0 0 255 85">
+              <polygon points="35,22 65,22 75,50 50,67 25,50" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="65" y1="22" x2="85" y2="10" stroke="#111827" stroke-width="2.2"/>
+              <line x1="65" y1="22" x2="88" y2="34" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="91" y="39" fill="#2563eb" font-size="13" font-weight="bold">OCH<tspan dy="3" font-size="10">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="10">3</tspan></text>
+              <text x="175" y="44" fill="#111827" font-size="14" font-weight="bold">+ &nbsp; HCl</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Product (S<sub>N</sub>1 Solvolysis):</strong> 1-ethoxy-1-methylcyclopentane + HCl
+            <div class="ar-hint">هاليد ألكيل ثالثي (3°) مع مذيب بروتوني ضعيف (الإيثانول) يمر بتفاعل استبدال S<sub>N</sub>1 لتكوين إيثر.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION 3 ==================== -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="q-num">[3]</span>
+      <div class="section-title">Draw the products of each S<sub>N</sub>2 reaction and indicate the stereochemistry where appropriate.</div>
+    </div>
+    <div class="sub-grid">
+
+      <!-- 3a -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">a</span> Chiral alkyl chloride + <sup>–</sup>OCH<sub>3</sub></div>
+          <div class="question-box">
+            <svg width="245" height="95" viewBox="0 0 245 95">
+              <!-- C at (65,48) -->
+              <text x="60" y="53" font-size="14" font-weight="bold">C</text>
+              <!-- CH3 up -->
+              <line x1="65" y1="38" x2="65" y2="18" stroke="#111827" stroke-width="2"/>
+              <text x="53" y="14" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan></text>
+              <!-- H down-left -->
+              <line x1="57" y1="53" x2="35" y2="68" stroke="#111827" stroke-width="2"/>
+              <text x="22" y="75" font-size="13" font-weight="bold">H</text>
+              <!-- D wedge down-right -->
+              <polygon points="71,53 88,72 81,76" fill="#111827"/>
+              <text x="86" y="85" font-size="13" font-weight="bold">D</text>
+              <!-- Cl dash right -->
+              <line x1="74" y1="48" x2="96" y2="48" stroke="#111827" stroke-width="2" stroke-dasharray="3,2"/>
+              <text x="99" y="53" font-size="13" font-weight="bold">Cl</text>
+              <text x="125" y="52" font-size="15" font-weight="bold">+</text>
+              <text x="148" y="52" font-size="13" font-weight="bold"><tspan dy="-5" font-size="11">–</tspan><tspan dy="5">OCH</tspan><tspan dy="3" font-size="10">3</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="255" height="100" viewBox="0 0 255 100">
+              <!-- Inverted stereocenter: OCH3 attacks from LEFT (backside of Cl), pushing H & D to the right -->
+              <text x="95" y="53" font-size="14" font-weight="bold">C</text>
+              <!-- CH3 up -->
+              <line x1="100" y1="38" x2="100" y2="18" stroke="#111827" stroke-width="2.2"/>
+              <text x="88" y="14" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">3</tspan></text>
+              <!-- OCH3 on left (in plane, backside attack) -->
+              <line x1="92" y1="48" x2="68" y2="48" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="20" y="53" fill="#2563eb" font-size="13" font-weight="bold">H<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">CO</tspan></text>
+              <!-- D wedge down-right (inverted umbrella) -->
+              <polygon points="106,53 125,72 118,76" fill="#111827"/>
+              <text x="123" y="85" font-size="13" font-weight="bold">D</text>
+              <!-- H dash down-right -->
+              <line x1="108" y1="50" x2="132" y2="60" stroke="#111827" stroke-width="2" stroke-dasharray="3,2"/>
+              <text x="136" y="65" font-size="13" font-weight="bold">H</text>
+              <text x="165" y="53" font-size="14" font-weight="bold">+ &nbsp; Cl<tspan dy="-5" font-size="11">–</tspan></text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Inversion of Configuration (Walden Inversion):</strong> The nucleophile (<sup>–</sup>OCH<sub>3</sub>) attacks 180° opposite to the leaving group (–Cl), inverting the chiral center (from <em>(S)</em> to <em>(R)</em>).
+            <div class="ar-hint">تفاعل S<sub>N</sub>2 يتم بهجوم خلفي (Backside attack) فيحدث انعكاس كامل للتوزيع الفراغي (Inversion of configuration).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3b -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">b</span> 1-iodopentane + <sup>–</sup>OH</div>
+          <div class="question-box">
+            <svg width="230" height="65" viewBox="0 0 230 65">
+              <polyline points="15,40 40,25 65,40 90,25 115,40" fill="none" stroke="#111827" stroke-width="2"/>
+              <text x="119" y="44" font-size="14" font-weight="bold">I</text>
+              <text x="142" y="42" font-size="15" font-weight="bold">+</text>
+              <text x="165" y="42" font-size="13" font-weight="bold"><tspan dy="-5" font-size="11">–</tspan><tspan dy="5">OH</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="240" height="65" viewBox="0 0 240 65">
+              <polyline points="15,40 40,25 65,40 90,25 115,40" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <text x="118" y="44" fill="#dc2626" font-size="14" font-weight="bold">OH</text>
+              <text x="155" y="42" font-size="14" font-weight="bold">+ &nbsp; I<tspan dy="-5" font-size="11">–</tspan></text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Product:</strong> 1-pentanol (achiral, no stereocenter) + I<sup>–</sup>
+            <div class="ar-hint">يتكون 1-بنتانول ولا يوجد مركز كيرالي (Achiral).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3c -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">c</span> trans-1-bromo-3-methylcyclopentane + <sup>–</sup>CN</div>
+          <div class="question-box">
+            <svg width="245" height="85" viewBox="0 0 245 85">
+              <polygon points="45,18 75,18 85,46 60,63 35,46" fill="none" stroke="#111827" stroke-width="2"/>
+              <!-- Wedge Br at C2 (75,18) -->
+              <polygon points="75,18 98,13 98,21" fill="#111827"/>
+              <text x="102" y="22" font-size="13" font-weight="bold">Br</text>
+              <!-- Dash methyl at C5 (35,46) -->
+              <line x1="35" y1="46" x2="15" y2="58" stroke="#111827" stroke-width="3" stroke-dasharray="3,2"/>
+              <text x="128" y="44" font-size="15" font-weight="bold">+</text>
+              <text x="150" y="44" font-size="13" font-weight="bold"><tspan dy="-5" font-size="11">–</tspan><tspan dy="5">CN</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="250" height="85" viewBox="0 0 250 85">
+              <polygon points="45,18 75,18 85,46 60,63 35,46" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <!-- Dash CN at C2 (inverted from wedge Br to dash CN!) -->
+              <line x1="75" y1="18" x2="98" y2="16" stroke="#2563eb" stroke-width="3.2" stroke-dasharray="3,2"/>
+              <text x="102" y="21" fill="#2563eb" font-size="13" font-weight="bold">CN</text>
+              <!-- Dash methyl unchanged -->
+              <line x1="35" y1="46" x2="15" y2="58" stroke="#111827" stroke-width="3" stroke-dasharray="3,2"/>
+              <text x="145" y="44" font-size="14" font-weight="bold">+ &nbsp; Br<tspan dy="-5" font-size="11">–</tspan></text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Product:</strong> <em>cis</em>-3-methylcyclopentanecarbonitrile + Br<sup>–</sup>
+            <div class="ar-hint">كان البروم على رابطة غليظة (Wedge) فينعكس في تفاعل S<sub>N</sub>2 لتصبح مجموعة السيانيد (–CN) على رابطة متقطعة (Dash) ويتحول المركب من <em>trans</em> إلى <em>cis</em>.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION 4 ==================== -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="q-num">[4]</span>
+      <div class="section-title">Draw the organic products formed in each reaction.</div>
+    </div>
+    <div class="sub-grid">
+
+      <!-- 4a -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">a</span> 1-bromo-3-methylpentane + <sup>–</sup>OC(CH<sub>3</sub>)<sub>3</sub></div>
+          <div class="question-box">
+            <svg width="265" height="75" viewBox="0 0 265 75">
+              <polyline points="15,42 40,27 65,42 90,27 115,42" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="65" y1="42" x2="65" y2="64" stroke="#111827" stroke-width="2"/>
+              <text x="118" y="46" font-size="13" font-weight="bold">Br</text>
+              <line x1="145" y1="40" x2="245" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="245,40 237,36 237,44" fill="#111827"/>
+              <text x="155" y="30" font-size="12" font-weight="bold"><tspan dy="-4" font-size="10">–</tspan><tspan dy="4">OC(CH</tspan><tspan dy="3" font-size="9">3</tspan><tspan dy="-3">)</tspan><tspan dy="3" font-size="9">3</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="210" height="75" viewBox="0 0 210 75">
+              <polyline points="35,42 65,27 95,42 125,27" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="95" y1="42" x2="95" y2="64" stroke="#111827" stroke-width="2.2"/>
+              <!-- Double bond at terminal C1=C2 -->
+              <line x1="125" y1="27" x2="155" y2="42" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="123" y1="32" x2="152" y2="47" stroke="#dc2626" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>E2 Elimination (Bulky Base):</strong> 3-methyl-1-pentene (major product). Potassium <em>tert</em>-butoxide is a strong, sterically hindered base that favors E2 elimination even on a primary alkyl halide.
+            <div class="ar-hint">قاعدة ضخمة وقوية (<em>tert</em>-butoxide) تعطي تفاعل حذف E2 حتى مع هاليد الألكيل الأولي لتكوين ألكين طرفي.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4b -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">b</span> 1-iodopentane + <sup>–</sup>OCH<sub>2</sub>CH<sub>3</sub></div>
+          <div class="question-box">
+            <svg width="260" height="65" viewBox="0 0 260 65">
+              <polyline points="15,42 40,27 65,42 90,27 115,42" fill="none" stroke="#111827" stroke-width="2"/>
+              <text x="118" y="46" font-size="13" font-weight="bold">I</text>
+              <line x1="140" y1="40" x2="245" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="245,40 237,36 237,44" fill="#111827"/>
+              <text x="150" y="30" font-size="12" font-weight="bold"><tspan dy="-4" font-size="10">–</tspan><tspan dy="4">OCH</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">3</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="235" height="65" viewBox="0 0 235 65">
+              <polyline points="15,42 40,27 65,42 90,27 115,42" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <text x="119" y="46" fill="#2563eb" font-size="13" font-weight="bold">O</text>
+              <polyline points="131,42 155,27 180,42" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>S<sub>N</sub>2 Substitution (Unhindered Base/Nucleophile):</strong> 1-ethoxypentane (ethyl pentyl ether). Small strong nucleophile + primary halide = S<sub>N</sub>2 predominates.
+            <div class="ar-hint">قاعدة غير مزدحمة (إيثوكسيد) مع هاليد ألكيل أولي يفضلان الاستبدال S<sub>N</sub>2 وتكوين إيثر.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4e -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">e</span> 1-bromo-2-ethylcyclohexane + <sup>–</sup>OC(CH<sub>3</sub>)<sub>3</sub></div>
+          <div class="question-box">
+            <svg width="265" height="90" viewBox="0 0 265 90">
+              <!-- cyclohexane -->
+              <polygon points="50,15 76,30 76,60 50,75 24,60 24,30" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="76" y1="30" x2="100" y2="18" stroke="#111827" stroke-width="2"/>
+              <text x="103" y="21" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">3</tspan></text>
+              <line x1="76" y1="60" x2="98" y2="72" stroke="#111827" stroke-width="2"/>
+              <text x="101" y="77" font-size="13" font-weight="bold">Br</text>
+              <line x1="145" y1="45" x2="250" y2="45" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="250,45 242,41 242,49" fill="#111827"/>
+              <text x="155" y="34" font-size="12" font-weight="bold"><tspan dy="-4" font-size="10">–</tspan><tspan dy="4">OC(CH</tspan><tspan dy="3" font-size="9">3</tspan><tspan dy="-3">)</tspan><tspan dy="3" font-size="9">3</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="260" height="95" viewBox="0 0 260 95">
+              <!-- Major: 1-ethylcyclohexene (Zaitsev) -->
+              <polygon points="45,18 71,33 71,63 45,78 19,63 19,33" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="66" y1="36" x2="66" y2="60" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="71" y1="33" x2="95" y2="20" stroke="#111827" stroke-width="2.2"/>
+              <text x="98" y="22" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">3</tspan></text>
+              <text x="32" y="92" fill="#dc2626" font-size="11" font-weight="bold">Major (Zaitsev)</text>
+              <text x="148" y="52" font-size="14" font-weight="bold">+</text>
+              <!-- Minor: 3-ethylcyclohexene -->
+              <polygon points="195,18 221,33 221,63 195,78 169,63 169,33" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="216" y1="60" x2="195" y2="72" stroke="#2563eb" stroke-width="2"/>
+              <line x1="221" y1="33" x2="240" y2="22" stroke="#111827" stroke-width="2"/>
+              <text x="172" y="92" fill="#2563eb" font-size="11">Minor (Hofmann)</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>E2 Elimination:</strong> 1-ethylcyclohexene (major, trisubstituted Zaitsev product) + 3-ethylcyclohexene (minor). Because no stereochemistry (cis/trans) is specified on the ring, removal of the more substituted β-hydrogen yields the more stable trisubstituted alkene.
+            <div class="ar-hint">تفاعل حذف E2 يعطي 1-إيثيل سيكلوهكسين كناتج رئيسي (الأكثر استقراراً - قاعدة زايتسيف).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4f -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">f</span> 1-bromo-1-ethylcyclohexane + CH<sub>3</sub>CH<sub>2</sub>OH</div>
+          <div class="question-box">
+            <svg width="265" height="90" viewBox="0 0 265 90">
+              <polygon points="50,15 76,30 76,60 50,75 24,60 24,30" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="76" y1="30" x2="96" y2="16" stroke="#111827" stroke-width="2"/>
+              <text x="99" y="18" font-size="13" font-weight="bold">Br</text>
+              <line x1="76" y1="30" x2="98" y2="44" stroke="#111827" stroke-width="2"/>
+              <text x="101" y="49" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">3</tspan></text>
+              <line x1="150" y1="45" x2="255" y2="45" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="255,45 247,41 247,49" fill="#111827"/>
+              <text x="165" y="34" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">3</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">OH</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="290" height="95" viewBox="0 0 290 95">
+              <!-- SN1 ether -->
+              <polygon points="40,18 66,33 66,63 40,78 14,63 14,33" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="66" y1="33" x2="86" y2="19" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="89" y="21" fill="#2563eb" font-size="12" font-weight="bold">OCH<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">3</tspan></text>
+              <line x1="66" y1="33" x2="86" y2="47" stroke="#111827" stroke-width="2.2"/>
+              <text x="89" y="51" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">3</tspan></text>
+              <text x="28" y="92" fill="#2563eb" font-size="11" font-weight="bold">S<tspan dy="2" font-size="9">N</tspan><tspan dy="-2">1 Product</tspan></text>
+              <text x="152" y="50" font-size="14" font-weight="bold">+</text>
+              <!-- E1 alkene -->
+              <polygon points="195,18 221,33 221,63 195,78 169,63 169,33" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="216" y1="36" x2="216" y2="60" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="221" y1="33" x2="241" y2="19" stroke="#111827" stroke-width="2.2"/>
+              <text x="244" y="21" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">3</tspan></text>
+              <text x="180" y="92" fill="#dc2626" font-size="11" font-weight="bold">E1 Products</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Mixture of S<sub>N</sub>1 and E1 Products:</strong> 1-ethoxy-1-ethylcyclohexane (S<sub>N</sub>1) + 1-ethylcyclohexene (major E1) + ethylidenecyclohexane (minor E1). Tertiary halide in ethanol undergoes solvolysis via a 3° carbocation intermediate.
+            <div class="ar-hint">هاليد ثالثي مع الإيثانول (مذيب ضعيف القاعدية) يعطي خليطاً من ناتج الاستبدال S<sub>N</sub>1 (إيثر) ونواتج الحذف E1 (ألكينات).</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION 5 ==================== -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="q-num">[5]</span>
+      <div class="section-title">Draw the products of each reaction.</div>
+    </div>
+    <div class="sub-grid">
+
+      <!-- 5a -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">a</span> (R)-2-hexanol + HBr</div>
+          <div class="question-box">
+            <svg width="245" height="80" viewBox="0 0 245 80">
+              <polyline points="15,42 40,27 65,42 90,27 115,42" fill="none" stroke="#111827" stroke-width="2"/>
+              <!-- Wedge OH -->
+              <polygon points="90,27 76,50 83,53" fill="#111827"/>
+              <text x="64" y="66" font-size="13" font-weight="bold">HO</text>
+              <!-- Dash H -->
+              <line x1="90" y1="27" x2="103" y2="50" stroke="#111827" stroke-width="2.5" stroke-dasharray="3,2"/>
+              <text x="102" y="66" font-size="13" font-weight="bold">H</text>
+              <line x1="140" y1="40" x2="225" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="225,40 217,36 217,44" fill="#111827"/>
+              <text x="168" y="31" font-size="13" font-weight="bold">HBr</text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="265" height="85" viewBox="0 0 265 85">
+              <!-- Inverted (S)-2-bromohexane + minor racemization -->
+              <polyline points="15,42 40,27 65,42 90,27 115,42" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="90" y1="27" x2="77" y2="50" stroke="#dc2626" stroke-width="3" stroke-dasharray="3,2"/>
+              <text x="64" y="66" fill="#dc2626" font-size="13" font-weight="bold">Br</text>
+              <polygon points="90,27 104,50 97,53" fill="#111827"/>
+              <text x="102" y="66" font-size="13" font-weight="bold">H</text>
+              <text x="132" y="45" font-size="14" font-weight="bold">+ &nbsp; enantiomer (racemization)</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Product:</strong> 2-bromohexane (predominantly inverted via S<sub>N</sub>2 on the protonated secondary alcohol, often accompanied by partial racemization via S<sub>N</sub>1) + H<sub>2</sub>O.
+            <div class="ar-hint">تتحول مجموعة –OH إلى –OH<sub>2</sub><sup>+</sup> كمجموعة مغادرة جيدة، ثم يهاجم Br<sup>–</sup> لتكوين 2-بروموهكسان (يغلب عليه الانعكاس S<sub>N</sub>2 مع بعض الراسمية).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5c -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">c</span> (R)-2-hexanol + SOCl<sub>2</sub> / pyridine</div>
+          <div class="question-box">
+            <svg width="255" height="80" viewBox="0 0 255 80">
+              <polyline points="15,42 40,27 65,42 90,27 115,42" fill="none" stroke="#111827" stroke-width="2"/>
+              <polygon points="90,27 76,50 83,53" fill="#111827"/>
+              <text x="64" y="66" font-size="13" font-weight="bold">HO</text>
+              <line x1="90" y1="27" x2="103" y2="50" stroke="#111827" stroke-width="2.5" stroke-dasharray="3,2"/>
+              <text x="102" y="66" font-size="13" font-weight="bold">H</text>
+              <line x1="140" y1="40" x2="235" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="235,40 227,36 227,44" fill="#111827"/>
+              <text x="165" y="30" font-size="13" font-weight="bold">SOCl<tspan dy="3" font-size="10">2</tspan></text>
+              <text x="163" y="57" font-size="12" font-weight="bold">pyridine</text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="265" height="85" viewBox="0 0 265 85">
+              <polyline points="15,42 40,27 65,42 90,27 115,42" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <!-- Dash Cl (clean inversion!) -->
+              <line x1="90" y1="27" x2="77" y2="50" stroke="#2563eb" stroke-width="3.2" stroke-dasharray="3,2"/>
+              <text x="66" y="66" fill="#2563eb" font-size="13" font-weight="bold">Cl</text>
+              <!-- Wedge H -->
+              <polygon points="90,27 104,50 97,53" fill="#111827"/>
+              <text x="102" y="66" font-size="13" font-weight="bold">H</text>
+              <text x="132" y="45" font-size="14" font-weight="bold">+ &nbsp; SO<tspan dy="3" font-size="10">2</tspan><tspan dy="-3"> + HCl</tspan></text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Clean Inversion of Configuration:</strong> <em>(S)</em>-2-chlorohexane + SO<sub>2</sub> + HCl. SOCl<sub>2</sub> with pyridine converts alcohols into alkyl chlorides via an S<sub>N</sub>2 backside attack with complete inversion (wedge –OH becomes dash –Cl).
+            <div class="ar-hint">وجود البيريدين مع SOCl<sub>2</sub> يضمن حدوث تفاعل S<sub>N</sub>2 نظيف بانعكاس كامل (tتحول –OH من Wedge إلى –Cl على Dash).</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION 6 ==================== -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="q-num">[6]</span>
+      <div class="section-title">Rank the alkenes in each group in order of increasing stability.</div>
+    </div>
+    <div class="sub-grid">
+
+      <!-- 6a -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">a</span> Group (a) Alkenes</div>
+          <div class="question-box">
+            <svg width="390" height="85" viewBox="0 0 390 85">
+              <!-- I: 1-pentene -->
+              <text x="5" y="46" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">=CHCH</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="9">3</tspan></text>
+              <!-- II: trans-2-pentene -->
+              <text x="148" y="22" font-size="11" font-weight="bold">CH<tspan dy="3" font-size="8">3</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="8">2</tspan></text>
+              <text x="218" y="22" font-size="11" font-weight="bold">H</text>
+              <line x1="184" y1="26" x2="195" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <line x1="216" y1="26" x2="207" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <line x1="195" y1="40" x2="208" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <line x1="195" y1="44" x2="208" y2="44" stroke="#111827" stroke-width="1.8"/>
+              <line x1="195" y1="44" x2="184" y2="58" stroke="#111827" stroke-width="1.8"/>
+              <line x1="207" y1="44" x2="218" y2="58" stroke="#111827" stroke-width="1.8"/>
+              <text x="174" y="70" font-size="11" font-weight="bold">H</text>
+              <text x="216" y="70" font-size="11" font-weight="bold">CH<tspan dy="3" font-size="8">3</tspan></text>
+              <!-- III: cis-2-pentene -->
+              <text x="275" y="22" font-size="11" font-weight="bold">CH<tspan dy="3" font-size="8">3</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="8">2</tspan></text>
+              <text x="345" y="22" font-size="11" font-weight="bold">CH<tspan dy="3" font-size="8">3</tspan></text>
+              <line x1="311" y1="26" x2="322" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <line x1="343" y1="26" x2="334" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <line x1="322" y1="40" x2="335" y2="40" stroke="#111827" stroke-width="1.8"/>
+              <line x1="322" y1="44" x2="335" y2="44" stroke="#111827" stroke-width="1.8"/>
+              <line x1="322" y1="44" x2="311" y2="58" stroke="#111827" stroke-width="1.8"/>
+              <line x1="334" y1="44" x2="345" y2="58" stroke="#111827" stroke-width="1.8"/>
+              <text x="301" y="70" font-size="11" font-weight="bold">H</text>
+              <text x="345" y="70" font-size="11" font-weight="bold">H</text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-note">
+            <strong>Order of Increasing Stability (Least Stable → Most Stable):</strong><br><br>
+            1. <strong>CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></strong> (1-pentene — monosubstituted) <em>[Least stable]</em><br>
+            &nbsp;&nbsp;&nbsp;&lt;<br>
+            2. <strong><em>cis</em>-CH<sub>3</sub>CH<sub>2</sub>CH=CHCH<sub>3</sub></strong> (<em>cis</em>-2-pentene — disubstituted, steric strain)<br>
+            &nbsp;&nbsp;&nbsp;&lt;<br>
+            3. <strong><em>trans</em>-CH<sub>3</sub>CH<sub>2</sub>CH=CHCH<sub>3</sub></strong> (<em>trans</em>-2-pentene — disubstituted, less steric strain) <em>[Most stable]</em>
+            <div class="ar-hint">تزداد ثباتية الألكين بزيادة عدد مجموعات الألكيل المستبدلة على الرابطة المزدوجة، ويكون شكل (trans) أكثر ثباتاً من (cis) لقلة التزاحم الفراغي.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6b -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">b</span> Group (b) Alkenes</div>
+          <div class="question-box">
+            <div class="chem-formula" style="font-size: 0.98rem; text-align: center;">
+              <strong>I:</strong> CH<sub>2</sub>=C(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> &nbsp;|&nbsp;
+              <strong>II:</strong> CH<sub>2</sub>=CHCH(CH<sub>3</sub>)<sub>2</sub> &nbsp;|&nbsp;
+              <strong>III:</strong> (CH<sub>3</sub>)<sub>2</sub>C=CHCH<sub>3</sub>
+            </div>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-note">
+            <strong>Order of Increasing Stability (Least Stable → Most Stable):</strong><br><br>
+            1. <strong>CH<sub>2</sub>=CHCH(CH<sub>3</sub>)<sub>2</sub></strong> (3-methyl-1-butene — monosubstituted) <em>[Least stable]</em><br>
+            &nbsp;&nbsp;&nbsp;&lt;<br>
+            2. <strong>CH<sub>2</sub>=C(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></strong> (2-methyl-1-butene — disubstituted)<br>
+            &nbsp;&nbsp;&nbsp;&lt;<br>
+            3. <strong>(CH<sub>3</sub>)<sub>2</sub>C=CHCH<sub>3</sub></strong> (2-methyl-2-butene — trisubstituted) <em>[Most stable]</em>
+            <div class="ar-hint">الترتيب حسب درجة الاستبدال (Substitution): أحادي الاستبدال &lt; ثنائي الاستبدال &lt; ثلاثي الاستبدال (الأكثر ثباتاً).</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION 7 ==================== -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="q-num">[7]</span>
+      <div class="section-title">Draw the constitutional isomer formed in each reaction.</div>
+    </div>
+    <div class="sub-grid">
+
+      <!-- 7a -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">a</span> 3-ethyl-3-hexene + HCl</div>
+          <div class="question-box">
+            <svg width="285" height="55" viewBox="0 0 285 55">
+              <text x="5" y="34" font-size="13" font-weight="bold">(CH<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">)</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">C=CHCH</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="10">3</tspan></text>
+              <line x1="185" y1="30" x2="265" y2="30" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="265,30 257,26 257,34" fill="#111827"/>
+              <text x="212" y="21" font-size="13" font-weight="bold">HCl</text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="240" height="80" viewBox="0 0 240 80">
+              <!-- 3-chloro-3-ethylhexane -->
+              <polyline points="20,42 50,27 80,42 110,27 140,42 170,27" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <!-- Ethyl at C3 (80,42) -->
+              <polyline points="80,42 65,64 42,64" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <!-- Cl at C3 (80,42) -->
+              <line x1="80" y1="42" x2="95" y2="62" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="97" y="72" fill="#dc2626" font-size="13" font-weight="bold">Cl</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Markovnikov Addition:</strong> (CH<sub>3</sub>CH<sub>2</sub>)<sub>2</sub>C(Cl)CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> (3-chloro-3-ethylhexane). H<sup>+</sup> adds to the less substituted alkene carbon (CH), forming the more stable 3° carbocation, followed by Cl<sup>–</sup> attack.
+            <div class="ar-hint">إضافة حسب قاعدة ماركونيكوف: الهيدروجين يضاف للكربون الأقل استبدالاً والكلور للكربون الثالثي الأكثر ثباتاً.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7b -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">b</span> 2-ethyl-1-butene + H<sub>2</sub>O / H<sub>2</sub>SO<sub>4</sub></div>
+          <div class="question-box">
+            <svg width="265" height="65" viewBox="0 0 265 65">
+              <text x="8" y="38" font-size="13" font-weight="bold">(CH<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">CH</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">)</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">C=CH</tspan><tspan dy="3" font-size="10">2</tspan></text>
+              <line x1="150" y1="34" x2="235" y2="34" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="235,34 227,30 227,38" fill="#111827"/>
+              <text x="178" y="25" font-size="13" font-weight="bold">H<tspan dy="3" font-size="10">2</tspan><tspan dy="-3">O</tspan></text>
+              <text x="170" y="52" font-size="13" font-weight="bold">H<tspan dy="3" font-size="10">2</tspan><tspan dy="-3">SO</tspan><tspan dy="3" font-size="10">4</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="215" height="80" viewBox="0 0 215 80">
+              <!-- 3-methyl-3-pentanol: (CH3CH2)2C(OH)CH3 -->
+              <polyline points="20,42 50,27 80,42 110,27 140,42" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="80" y1="42" x2="65" y2="64" stroke="#111827" stroke-width="2.2"/>
+              <line x1="80" y1="42" x2="95" y2="62" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="97" y="72" fill="#dc2626" font-size="13" font-weight="bold">OH</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Acid-Catalyzed Hydration (Markovnikov):</strong> (CH<sub>3</sub>CH<sub>2</sub>)<sub>2</sub>C(OH)CH<sub>3</sub> (3-methyl-3-pentanol). The –OH group attaches to the more substituted tertiary carbon.
+            <div class="ar-hint">إماهة حفزية (إضافة ماء في وسط حمضي) تتبع قاعدة ماركونيكوف لتكوين كحول ثالثي (3-ميثيل-3-بنتانول).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7c -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">c</span> 2-methyl-2-butene + BH<sub>3</sub> / H<sub>2</sub>O<sub>2</sub>, HO<sup>–</sup></div>
+          <div class="question-box">
+            <svg width="285" height="65" viewBox="0 0 285 65">
+              <text x="8" y="38" font-size="13" font-weight="bold">(CH<tspan dy="3" font-size="10">3</tspan><tspan dy="-3">)</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">C=CHCH</tspan><tspan dy="3" font-size="10">3</tspan></text>
+              <line x1="145" y1="34" x2="265" y2="34" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="265,34 257,30 257,38" fill="#111827"/>
+              <text x="172" y="24" font-size="12" font-weight="bold">[1] BH<tspan dy="3" font-size="9">3</tspan></text>
+              <text x="155" y="52" font-size="12" font-weight="bold">[2] H<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">O</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">, HO</tspan><tspan dy="-4" font-size="9">–</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="215" height="80" viewBox="0 0 215 80">
+              <!-- 3-methyl-2-butanol -->
+              <polyline points="20,42 50,27 80,42 110,27 140,42" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <!-- methyl at C3 (80,42) -->
+              <line x1="80" y1="42" x2="80" y2="66" stroke="#111827" stroke-width="2.2"/>
+              <!-- OH at C2 (110,27) -->
+              <line x1="110" y1="27" x2="110" y2="10" stroke="#2563eb" stroke-width="2.2"/>
+              <text x="114" y="14" fill="#2563eb" font-size="13" font-weight="bold">OH</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Hydroboration–Oxidation (Anti-Markovnikov):</strong> (CH<sub>3</sub>)<sub>2</sub>CHCH(OH)CH<sub>3</sub> (3-methyl-2-butanol). The –OH group adds to the <em>less</em> substituted carbon of the double bond.
+            <div class="ar-hint">تفاعل هدرجة بالبورون ثم أكسدة يعطي إضافة عكس ماركونيكوف (Anti-Markovnikov)، فتتصل مجموعة –OH بالكربون الأقل استبدالاً.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7e -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">e</span> Methylenecyclopentane + Br<sub>2</sub> / H<sub>2</sub>O</div>
+          <div class="question-box">
+            <svg width="250" height="75" viewBox="0 0 250 75">
+              <polygon points="35,16 65,16 75,44 50,61 25,44" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="75" y1="42" x2="102" y2="42" stroke="#111827" stroke-width="2"/>
+              <line x1="75" y1="47" x2="102" y2="47" stroke="#111827" stroke-width="2"/>
+              <text x="105" y="49" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">2</tspan></text>
+              <line x1="145" y1="42" x2="230" y2="42" stroke="#111827" stroke-width="1.8"/>
+              <polygon points="230,42 222,38 222,46" fill="#111827"/>
+              <text x="175" y="32" font-size="13" font-weight="bold">Br<tspan dy="3" font-size="10">2</tspan></text>
+              <text x="173" y="59" font-size="13" font-weight="bold">H<tspan dy="3" font-size="10">2</tspan><tspan dy="-3">O</tspan></text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="215" height="85" viewBox="0 0 215 85">
+              <!-- Halohydrin: 1-(bromomethyl)cyclopentanol -->
+              <polygon points="45,20 75,20 85,48 60,65 35,48" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <!-- OH on tertiary ring carbon (85,48) -->
+              <line x1="85" y1="48" x2="105" y2="66" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="108" y="75" fill="#dc2626" font-size="13" font-weight="bold">OH</text>
+              <!-- CH2Br on exocyclic carbon -->
+              <line x1="85" y1="48" x2="112" y2="36" stroke="#111827" stroke-width="2.2"/>
+              <text x="115" y="39" fill="#2563eb" font-size="13" font-weight="bold">CH<tspan dy="3" font-size="10">2</tspan><tspan dy="-3">Br</tspan></text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Halohydrin Formation:</strong> 1-(bromomethyl)cyclopentan-1-ol. Br<sup>+</sup> forms a cyclic bromonium ion; water attacks the <em>more substituted</em> tertiary ring carbon, placing –OH on the ring and –Br on the CH<sub>2</sub> group.
+            <div class="ar-hint">تكوين الهالوهيدرين: يرتبط البروم (–Br) بالكربون الطرفي الأقل استبدالاً، وتهاجم جزيئة الماء (–OH) الكربون الحلقي الثالثي الأكثر استبدالاً.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== QUESTION 8 ==================== -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="q-num">[8]</span>
+      <div class="section-title">What alkene can be used to prepare each alkyl halide or dihalide?</div>
+    </div>
+    <div class="sub-grid">
+
+      <!-- 8a -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">a</span> Bromocyclopentane</div>
+          <div class="question-box">
+            <svg width="140" height="75" viewBox="0 0 140 75">
+              <polygon points="35,16 65,16 75,44 50,61 25,44" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="75" y1="44" x2="98" y2="54" stroke="#111827" stroke-width="2"/>
+              <text x="102" y="60" font-size="13" font-weight="bold">Br</text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="240" height="75" viewBox="0 0 240 75">
+              <!-- Cyclopentene -->
+              <polygon points="35,16 65,16 75,44 50,61 25,44" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="62" y1="21" x2="70" y2="43" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="105" y="42" font-size="13" font-weight="bold">+ &nbsp; HBr</text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Starting Alkene:</strong> Cyclopentene (reacting with <strong>HBr</strong> via hydrohalogenation).
+            <div class="ar-hint">نبدأ بمركب <strong>سيكلوبنتين (Cyclopentene)</strong> ونضيف إليه حمض الهيدروبروميك (HBr).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8b -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">b</span> 1,2-dichlorocyclohexane</div>
+          <div class="question-box">
+            <svg width="145" height="85" viewBox="0 0 145 85">
+              <polygon points="45,14 71,29 71,59 45,74 19,59 19,29" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="71" y1="29" x2="94" y2="17" stroke="#111827" stroke-width="2"/>
+              <text x="97" y="19" font-size="13" font-weight="bold">Cl</text>
+              <line x1="71" y1="59" x2="94" y2="71" stroke="#111827" stroke-width="2"/>
+              <text x="97" y="76" font-size="13" font-weight="bold">Cl</text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="240" height="85" viewBox="0 0 240 85">
+              <!-- Cyclohexene -->
+              <polygon points="45,14 71,29 71,59 45,74 19,59 19,29" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="66" y1="32" x2="66" y2="56" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="105" y="48" font-size="13" font-weight="bold">+ &nbsp; Cl<tspan dy="3" font-size="10">2</tspan></text>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Starting Alkene:</strong> Cyclohexene (reacting with <strong>Cl<sub>2</sub></strong> via halogenation to give a vicinal dichloride).
+            <div class="ar-hint">نبدأ بمركب <strong>سيكلوهكسين (Cyclohexene)</strong> ونضيف إليه غاز الكلور (Cl<sub>2</sub>) لإضافة ذرتي كلور متجاورتين.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8c -->
+      <div class="sub-item">
+        <div>
+          <div class="sub-label"><span class="badge">c</span> (2-bromopropan-2-yl)cyclohexane</div>
+          <div class="question-box">
+            <svg width="175" height="85" viewBox="0 0 175 85">
+              <polygon points="45,14 71,29 71,59 45,74 19,59 19,29" fill="none" stroke="#111827" stroke-width="2"/>
+              <line x1="71" y1="44" x2="96" y2="44" stroke="#111827" stroke-width="2"/>
+              <text x="99" y="49" font-size="13" font-weight="bold">C</text>
+              <line x1="104" y1="34" x2="104" y2="18" stroke="#111827" stroke-width="2"/>
+              <text x="96" y="14" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">3</tspan></text>
+              <line x1="112" y1="44" x2="128" y2="44" stroke="#111827" stroke-width="2"/>
+              <text x="131" y="49" font-size="12" font-weight="bold">CH<tspan dy="3" font-size="9">3</tspan></text>
+              <line x1="104" y1="53" x2="104" y2="69" stroke="#111827" stroke-width="2"/>
+              <text x="98" y="81" font-size="13" font-weight="bold">Br</text>
+            </svg>
+          </div>
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this)">اظهر الإجابة</button>
+        <div class="answer-box">
+          <div class="answer-svg-wrap">
+            <svg width="285" height="85" viewBox="0 0 285 85">
+              <!-- Alkene 1: isopropylidenecyclohexane -->
+              <polygon points="35,14 61,29 61,59 35,74 9,59 9,29" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="61" y1="41" x2="84" y2="41" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="61" y1="47" x2="84" y2="47" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="84" y1="44" x2="102" y2="26" stroke="#111827" stroke-width="2.2"/>
+              <line x1="84" y1="44" x2="102" y2="62" stroke="#111827" stroke-width="2.2"/>
+              <text x="116" y="48" font-size="12" font-weight="bold">or</text>
+              <!-- Alkene 2: (prop-1-en-2-yl)cyclohexane -->
+              <polygon points="165,14 191,29 191,59 165,74 139,59 139,29" fill="none" stroke="#111827" stroke-width="2.2"/>
+              <line x1="191" y1="44" x2="215" y2="44" stroke="#111827" stroke-width="2.2"/>
+              <line x1="215" y1="44" x2="233" y2="26" stroke="#111827" stroke-width="2.2"/>
+              <line x1="213" y1="46" x2="231" y2="64" stroke="#2563eb" stroke-width="2.2"/>
+              <line x1="217" y1="42" x2="235" y2="60" stroke="#2563eb" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <div class="answer-note">
+            <strong>Two Possible Alkenes (with HBr via Markovnikov Addition):</strong><br>
+            1. <strong>Isopropylidenecyclohexane</strong> (double bond between the ring carbon and the isopropyl carbon)<br>
+            2. <strong>(Prop-1-en-2-yl)cyclohexane</strong> (terminal double bond on the isopropyl group)<br>
+            Both yield the exact same tertiary carbocation intermediate upon protonation with HBr!
+            <div class="ar-hint">يوجد ألكينان مناسبان عند إضافة HBr بقاعدة ماركونيكوف لأن كليهما يعطي نفس الكربوكاتيون الثالثي الأكثر استقراراً.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleAnswer(btn) {
+    const answerBox = btn.nextElementSibling;
+    const isShown = answerBox.classList.toggle('show');
+    if (isShown) {
+      btn.textContent = 'إخفاء الإجابة';
+      btn.classList.add('active');
+    } else {
+      btn.textContent = 'اظهر الإجابة';
+      btn.classList.remove('active');
+    }
+  }
+
+  function toggleAll(show) {
+    const buttons = document.querySelectorAll('.toggle-btn');
+    buttons.forEach(btn => {
+      const answerBox = btn.nextElementSibling;
+      if (show) {
+        answerBox.classList.add('show');
+        btn.textContent = 'إخفاء الإجابة';
+        btn.classList.add('active');
+      } else {
+        answerBox.classList.remove('show');
+        btn.textContent = 'اظهر الإجابة';
+        btn.classList.remove('active');
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
